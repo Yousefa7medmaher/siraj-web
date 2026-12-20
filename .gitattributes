@@ -1,0 +1,8 @@
+# Unity Web build output is generated: store it byte-for-byte, never convert line endings.
+build/** -text
+*.wasm binary
+*.data binary
+# Keep source files with LF in the repo.
+*.md   text eol=lf
+*.yml  text eol=lf
+*.svg  text eol=lf
