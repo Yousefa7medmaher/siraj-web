@@ -1,0 +1,40 @@
+name: Deploy web demo to GitHub Pages
+
+# Publishes the Unity Web (WebGL) build in the build/ folder.
+# Every push to main that changes build/ redeploys; the link stays the same.
+on:
+  push:
+    branches: [main]
+    paths: ["build/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the build
+        run: |
+          test -f build/index.html || { echo "build/index.html is missing: copy the Unity Web build output into build/"; exit 1; }
+          if ls build/Build/*.br >/dev/null 2>&1; then
+            echo "::warning::Brotli (.br) files found. GitHub Pages cannot serve them correctly. In Unity set Publishing Settings > Compression Format = Disabled (or tick Decompression Fallback) and rebuild."
+          fi
+          touch build/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+      - id: deployment
+        uses: actions/deploy-pages@v4
