@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Siraj: Keepers of the Light</title>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#26306b"/>
+      <stop offset="0.65" stop-color="#151a3d"/>
+      <stop offset="1" stop-color="#0b0e24"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="56%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ff9e3d" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3a1"/>
+      <stop offset="0.5" stop-color="#e3a84a"/>
+      <stop offset="1" stop-color="#a8692a"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a1a"/>
+      <stop offset="0.6" stop-color="#ffc24a"/>
+      <stop offset="1" stop-color="#fff3c4"/>
+    </linearGradient>
+    <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf6e"/>
+      <stop offset="1" stop-color="#ff8f33"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="240"/></clipPath>
+  </defs>
+
+  <!-- Night disc with a brass rim -->
+  <circle cx="256" cy="256" r="248" fill="url(#brass)"/>
+  <circle cx="256" cy="256" r="240" fill="url(#sky)"/>
+  <g clip-path="url(#disc)">
+    <!-- stars -->
+    <g fill="#f6e7c8">
+      <circle cx="108" cy="132" r="2.6"/><circle cx="150" cy="86" r="1.8"/><circle cx="392" cy="118" r="2.4"/>
+      <circle cx="420" cy="196" r="1.6"/><circle cx="86" cy="226" r="1.6"/><circle cx="352" cy="74" r="1.6"/>
+      <circle cx="132" cy="350" r="1.4"/><circle cx="398" cy="330" r="1.8"/>
+    </g>
+    <!-- city skyline: domes, a minaret and mashrabiya windows -->
+    <g fill="#0a0c1f">
+      <path d="M0 430 L0 372 L52 372 L52 352 L86 352 L86 384 Q112 338 138 384 L138 360 L170 360 L170 430 Z"/>
+      <path d="M342 430 L342 362 L366 362 Q392 318 418 362 L432 362 L432 300 L438 288 L444 300 L444 344 L452 344 L452 362 L512 362 L512 430 Z"/>
+      <rect x="0" y="428" width="512" height="90"/>
+    </g>
+    <g fill="#ffb54d" opacity="0.85">
+      <rect x="20" y="388" width="8" height="12" rx="2"/><rect x="62" y="366" width="8" height="12" rx="2"/>
+      <rect x="148" y="374" width="8" height="12" rx="2"/><rect x="380" y="378" width="8" height="12" rx="2"/>
+      <rect x="470" y="376" width="8" height="12" rx="2"/><rect x="490" y="398" width="8" height="12" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Lantern glow -->
+  <circle cx="256" cy="268" r="190" fill="url(#glow)"/>
+
+  <!-- Crescent finial and hanging ring -->
+  <path d="M256 44 a22 22 0 1 0 14 39 a17 17 0 1 1 -14 -39 Z" fill="url(#brass)"/>
+  <circle cx="256" cy="98" r="9" fill="none" stroke="url(#brass)" stroke-width="5"/>
+
+  <!-- Fanous (Egyptian Ramadan lantern) -->
+  <g stroke="#6b3d14" stroke-width="3" stroke-linejoin="round">
+    <path d="M226 108 L286 108 L300 140 L212 140 Z" fill="url(#brass)"/>
+    <path d="M200 140 L312 140 L326 164 L186 164 Z" fill="url(#brass)"/>
+    <!-- glass body -->
+    <path d="M186 164 L326 164 L314 330 L198 330 Z" fill="url(#pane)"/>
+    <!-- brass frame bars -->
+    <path d="M232 164 L236 330 M280 164 L276 330" fill="none" stroke="url(#brass)" stroke-width="9"/>
+    <path d="M190 220 L322 220 M194 276 L318 276" fill="none" stroke="url(#brass)" stroke-width="7"/>
+    <!-- base -->
+    <path d="M198 330 L314 330 L300 356 L212 356 Z" fill="url(#brass)"/>
+    <path d="M222 356 L290 356 L278 382 L234 382 Z" fill="url(#brass)"/>
+    <path d="M244 382 L268 382 L256 404 Z" fill="url(#brass)"/>
+  </g>
+  <!-- mashrabiya-style star on the centre pane -->
+  <g transform="translate(256 248)" fill="none" stroke="#a8541c" stroke-width="2.5" opacity="0.7">
+    <rect x="-15" y="-15" width="30" height="30"/>
+    <rect x="-15" y="-15" width="30" height="30" transform="rotate(45)"/>
+  </g>
+  <!-- flame -->
+  <path d="M256 222 C268 238 270 254 256 266 C242 254 244 238 256 222 Z" fill="url(#flame)"/>
+
+  <!-- Three hero sparks: Yousef (blue), Malak (green), Ahd (orange) -->
+  <g stroke="#0b0e24" stroke-width="3">
+    <circle cx="176" cy="430" r="17" fill="#3d7bff"/>
+    <circle cx="256" cy="448" r="17" fill="#2fbf71"/>
+    <circle cx="336" cy="430" r="17" fill="#ff8a2a"/>
+  </g>
+</svg>
